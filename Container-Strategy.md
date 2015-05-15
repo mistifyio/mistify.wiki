@@ -11,7 +11,7 @@ Also [outlined here](https://chimeracoder.github.io/docker-without-docker/#1), y
 # ZoL Integration 
 Or at the very least there is an approach for moving containers around like moving snapshots around.
 
-To solve this problem, we need some of the zfs bits from the zfs roadmap, and introduce some zfs namespacing within the system to tie datasets to the containers we want to do above. This would give achieve our goal of integration with ZoL.
+To solve this problem, we need some of the zfs bits from the [zfs roadmap](https://github.com/mistifyio/docs/wiki/ZFS-Roadmap), and introduce some zfs namespacing within the system to tie datasets to the containers we want to do above. This would give achieve our goal of integration with ZoL.
 
 Currently systemd-nspawn supports the following namespaces:
 mount, proc, IPC, and UTS. 
