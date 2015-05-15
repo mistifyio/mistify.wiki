@@ -3,7 +3,7 @@ This page outlines the project-wide roadmap for Mistify and as with any roadmap 
 
 # 2015 (Q1 - Q3)
 
-* Add user namespace support into Docker (5/8/2015)
+* Add user namespace support into Docker (5/22/2015)
 
 * Testing using zfs_allow as initial pathway for ZoL delegation (5/22/2015)
 
