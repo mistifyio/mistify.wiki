@@ -1,6 +1,6 @@
 # ZFS ROADMAP
 
-This page outlines the roadmap for implementing and stabilizing ZoL within Mistify.  The items here are a subset of those listed in the overall roadmap.
+This page outlines the roadmap for implementing and stabilizing ZoL within Mistify.  The items here are a subset of those listed in the [overall roadmap](https://github.com/mistifyio/docs/wiki/Overall-Roadmap).
 
 
 #2015 (Q1 - Q3)
