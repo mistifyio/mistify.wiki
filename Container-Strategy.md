@@ -21,7 +21,7 @@ we would need to create a zfs namespace to do zfs delegation (this needs to happ
 # FAQ 
 A quick FAQ on some our initial throughs around containers in Mistify:
 
-**Q: Docker Docker Docker?**
+**Q: Docker Docker Docker Docker?**
  
 A: Docker is still new and has some less than optimal facets. Until the landscape settles a bit, for us an all Docker solution is not a great fit. That said, we do have Docker support in Mistify, we just want to have an escape hatch. 
 
