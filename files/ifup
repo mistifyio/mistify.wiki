@@ -1,0 +1,12 @@
+#!/bin/sh
+
+readonly switch=hv
+
+echo "args: $# $@"
+if [ -n "$1" ];then
+	ip link set dev $1 master $switch
+        ip link set $1 up
+else
+        echo "Error: no interface specified"
+        exit 1
+fi
