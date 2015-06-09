@@ -37,7 +37,7 @@ and `node0` will then join that cluster. The high level steps to accomplish this
 are:
 
 1. Ensure a zpool exists for VMs
-1. Boot `node0`: `zfs destroy tank/mistify/hv0; ./node0.sh reset`
+1. Boot `node0`: `zfs destroy tank/mistify/hv0; ./node0.sh`
 1. Setup cluster using a temporary single node etcd cluster: `/root/cluster-init.sh` from inside `node0`
 1. Boot `node1` and `node2`
 1. Nodes 1 & 2 will create the permanent etcd cluster
