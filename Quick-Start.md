@@ -47,87 +47,90 @@ are:
 
 ### Setup lochness cluster-services
 
-The cluster now needs to set up and start a few lochness services that are
-tasked with processing user request for guest actions (`waheela`), processing
-said guest actions (`dover`), and selecting the host hypervisor for a new guest
-(`loveland`). These services can be run on any host, but for simplicity we will
-run them on `node0`.
+The cluster now needs to be finised by starting the necessary lochness services.
+The key services are those that will manage hypervisor node configurations
+(_chypervisor_), manage guest state (_cguestd_), select hypervisor node to place
+a guest on (_cplacerd_), and a task broker (_cworkerd_). These services can be
+run on any host, but for simplicity we will run them on `node0`.
 
-`cluster-init.sh` is only tasked with setting up the etcd cluster and its nodes.
+`cluster-init` is only tasked with setting up the etcd cluster and its nodes.
 We now have to setup the services necessary for lochness to be able to
 create/delete/start/stop guests. These services are what we term *cluster
-services*, services were one or few run throughout the cluster on any
-configured node. The *cluster services* differ from *node services* in that
+services*, services where one or more instances run throughout the cluster on
+any configured node. The *cluster services* differ from *node services* in that
 each *node service* runs on **each individual node**. The list of services are:
 
 #### Node Services
 
 - etcd (full member or proxy)
 - mistify-agent (and subagents)
-- kappa
-- cherufe (not used yet)
-- heartbeat
+- nconfigd
+- nfirewalld (not used yet)
+- nheartbeatd
 
 #### Cluster Services
 
 - beanstalkd
-- enfield
-- dobharchu & dhcpd
-- waheela
-- grootslang
-- loveland
-- dover
+- cbootstrapd
+- cdhcpd & dhcpd
+- cguestd
+- chypervisord
+- cplacerd
+- cwokerd
 - named
 - tftpd
 
-#### Grootslang
+#### chypervisord
 
-grootslang is the service that manages hypervisor configs including ip address,
-uuid/hostname, and *cluster-services* to run. We need to set it up on `node0`
-by using `etcdctl` in `node0`.
+chypervisord is the service that manages hypervisor configs, these include ip
+address, uuid/hostname, and the *cluster-services* which run on the node. We
+need to set it up on `node0` by using `etcdctl`.
 
 ```sh
-ssh hv0 'etcdctl set /lochness/hypervisors/$(hostname)/config/grootslang true'
+ssh hv0 'etcdctl set /lochness/hypervisors/$(hostname)/config/chypervisord true'
 ```
 
-`kappad` will notice the change in config and start the `grootslang`
-service, this can be verified by running `systemctl status grootslang.service`.
+`nconfigd` will notice the change in config and start the `chypervisord`
+service, this can be verified by running `systemctl status chypervisord.service`.
 
 #### Remaining Services
 
 The remaining *cluster-services* can be configured from outside the cluster
 nodes using the operator cli application `hv`. `hv` is used to connect to
-`grootslang` and setup/modify nodes.
+`chypervisord` and setup/modify nodes.
 
 ```sh
 # node0's uuid/hostname
-id='02a50ae3-8be4-4e2a-8116-d4b09c0b89b3'
-hv config modify -s http://192.168.200.200:17000 $id '{"beanstalkd":"true"}'
-hv config modify -s http://192.168.200.200:17000 $id '{"dover":"true","loveland":”true”,"waheela":"true"}'
+id='44454c4c-3900-1039-8046-b8c04f593132'
+hv config modify -s http://hv0:17000 $id '{"beanstalkd":"true"}'
+hv config modify -s http://hv0:17000 $id '{"cwokerd":"true","cplacerd":”true”,"cguestd":"true"}'
 ```
 
 ## Virtual Machines
 
 In order to get guest virtual machines running the guest configuration must be
-setup. This includes networks, subnets, flavors and firewall rules (firewall is
-not currently used). The `guest-setup.sh` test script has an initial configuration to
-start off with and will be run on one of the nodes so that a guest can be
-placed on it. `guest-setup.sh` will print an example call to `guest` to create a
-new vm guest.
+setup. This includes networks, subnets, flavors and firewall rules
+(firewall is not currently used). The `guest-setup.sh` script has an initial
+configuration to start off with and will be run on one of the nodes so that a
+guest can will be placed on it. `guest-setup.sh` will print an example call to
+`guest` to create a new vm guest.
 
 ```sh
-ssh root@192.168.200.201 < guest-setup.sh
-...
-guest create -s http://192.168.200.200:18000 '{"flavor":"a59b540a-6b49-4284-a955-43238bc1c928","fwgroup":"e6d012e9-d845-4c72-a4ce-3a2fcd159f89","network":"6daea4b6-95d0-42a8-bbe0-612ed3396235","mac":"A4:75:C1:6B:E3:40"}'
+ssh root@hv1 < guest-setup.sh
+# ...
+# information about the configs is printed
+# ending in a line like
+# guest create -s http://hv0:18000 '{"flavor":"a59b540a-6b49-4284-a955-43238bc1c928","fwgroup":"e6d012e9-d845-4c72-a4ce-3a2fcd159f89","network":"6daea4b6-95d0-42a8-bbe0-612ed3396235","mac":"A4:75:C1:6B:E3:50"}'
+# which can be run to create a guest
 ```
 
 ### Note:
 
 Guest source image fetching is hard-coded to be retrieved from
 `builds.mistify.io/guest-images`, which has a *very* slow uplink. It is
-recommended to mirror the files locally on the network/hv-vms-host, using
-`python -m SimpleHTTPServer 80` works well. And then to statically set the ip
-address of the image host in the `/etc/hosts` file:
+recommended to mirror the files locally on the network/hv-vms-host
+(`python -m SimpleHTTPServer 80` works well), and then to edit `guest-setup.sh`
+to retrieve the images from there.
 
 ```sh
 for ip in 200 201 202; do
