@@ -5,8 +5,7 @@
 To setup and boot a 3 node mistify-os/lochness cluster and demonstrate creation
 of guest virtual machines.
 
-An asciicast of these steps can be found [here](./files/mistify-demo.asciicast)
-and is playable using [asciinema](https://asciinema.org/docs/installation).
+You can follow along to the screen cast [here](https://s3.amazonaws.com/omniti-mistify-docs/MistifyOnHW.mp4). **HOORAY**!
 
 ## Process
 
