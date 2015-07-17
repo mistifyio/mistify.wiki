@@ -5,7 +5,7 @@
 To setup and boot a 3 node mistify-os/lochness cluster and demonstrate creation
 of guest virtual machines.
 
-You can follow along to the screen cast [here](https://s3.amazonaws.com/omniti-mistify-docs/MistifyOnHW.mp4). **HOORAY**!
+You can follow along to the screen cast [here](http://omniti-mistify-docs.s3-website-us-east-1.amazonaws.com/), or download from [here](https://s3.amazonaws.com/omniti-mistify-docs/MistifyOnHW.mp4). **HOORAY**!
 
 ## Process
 
