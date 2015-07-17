@@ -77,6 +77,7 @@ each *node service* runs on **each individual node**. The list of services are:
 - chypervisord
 - cplacerd
 - cwokerd
+- image
 - named
 - tftpd
 
@@ -109,7 +110,7 @@ hv config modify -s http://hv0:17000 $id '{"cwokerd":"true","cplacerd":‚Äùtrue‚Ä
 ## Virtual Machines
 
 In order to get guest virtual machines running the guest configuration must be
-setup. This includes networks, subnets, flavors and firewall rules
+setup. This includes images, networks, subnets, flavors and firewall rules
 (firewall is not currently used). The `guest-setup.sh` script has an initial
 configuration to start off with and will be run on one of the nodes so that a
 guest can will be placed on it. `guest-setup.sh` will print an example call to
@@ -132,10 +133,9 @@ recommended to mirror the files locally on the network/hv-vms-host
 (`python -m SimpleHTTPServer 80` works well), and then to edit `guest-setup.sh`
 to retrieve the images from there.
 
-```sh
-for ip in 200 201 202; do
-echo '192.168.200.1 builds.mistify.io' | ssh root@192.168.200.$ip tee -a /etc/hosts
-done
+```diff
+-server='builds.mistify.io'
++server='10.10.10.10'
 ```
 
 ### Guest CLI
