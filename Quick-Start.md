@@ -32,14 +32,17 @@ All the files used here are available from this wiki through these links:
 
 The etcd cluster is setup by first using a temporary etcd cluster on `node0` and
 using it to have the remaining nodes, `node1` and `node2`, auto-configure
-themselves. Nodes 1&2 will setup the permanent etcd cluster between themselves,
+themselves. Nodes 1 & 2 will setup the permanent etcd cluster between themselves,
 and `node0` will then join that cluster. The high level steps to accomplish this
 are:
 
-1. Ensure a zpool exists for VMs
-1. Boot `node0`: `zfs destroy tank/mistify/hv0; ./node0.sh`
-1. Setup cluster using a temporary single node etcd cluster: `/root/cluster-init.sh` from inside `node0`
-1. Boot `node1` and `node2`
+1. Ensure disks are unpartitioned
+1. Boot `node0` (use `./node0.sh` if testing with VMs)
+1. Configure the cluster by editing `/root/cluster-init-config` within `node0`
+1. Setup cluster using a temporary single node etcd cluster by running
+`/root/cluster-init` within `node0`
+1. Upload the `vmlinuz` and `initrd` files to `/var/lib/images/0.1.0` on `node0`
+1. Boot `node1` and `node2` (use `./node 1/2` if testing with VMs)
 1. Nodes 1 & 2 will create the permanent etcd cluster
 1. `node0` dumps the current etcd cluster data to a backup file
 1. `node0` destroys temporary etcd cluster and joins the permanent cluster
