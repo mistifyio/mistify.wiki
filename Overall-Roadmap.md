@@ -32,6 +32,11 @@ This page outlines the project-wide roadmap for Mistify and as with any roadmap 
   * Implement user namespace support to allow containers with remapped UID/GID
 ranges (including UID 0)
 
+* Establish easily bootable/buidable DEV instance of Mistify
+
+* Automated publishing (ISO/Vagrant Images/ Toolchain / Go Services) 
+
+* Separate out Go services to improve testing and build time
 
 # 2016 Projected Goals
 
@@ -51,6 +56,8 @@ ranges (including UID 0)
 * ZoL - Additional resiliency items
 
 * Stream ZFS snapshots for backups. Possibly to a “centralized backup service” (that probably runs in containers itself) or to another hypervisor
+
+* Establish permanent production environment
 
 * Determine initial network architecture
 
