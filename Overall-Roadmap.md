@@ -36,6 +36,16 @@ This page outlines the project-wide roadmap for Mistify and as with any roadmap 
 
 * stream ZFS snapshots for backups. Possibly to a “centralized backup service” (that probably runs in containers itself) or to another hypervisor
 
+* Determine initial network architecture
+
+* Containerize additional services
+
+* Finalize initial network topography
+
+* Add users/project to the Data model
+
+* Migrate data storage to Postgres (single instance inside container)
+
 * ipv6 - Begin impact analysis of current platform and make changes as soon as possible to facilitate ipv6 throughout the Mistify platform. Our preferred approach here would be to remove ipv4 support at the kernel level to ensure adoption across the platform.
 
 * VxLAN, second network mode per project/vm.  This requires a sub-agent.
