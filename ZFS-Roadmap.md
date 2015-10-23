@@ -4,23 +4,29 @@ This page outlines the roadmap for implementing and stabilizing ZoL within Misti
 
 
 #2015 (Q1 - Q3)
-* Add user namespace support into Docker (5/8/2015)
+* Add user namespace support into Docker (Complete)
 
-* Testing using zfs_allow as initial pathway for ZoL delegation (5/22/2015)
+* Testing using zfs_allow as initial pathway for ZoL delegation (Complete)
 
-* Plan new ZFS namespaces (6/5/2015)
+* Plan new ZFS namespaces (Complete)
 
-* Implement new ZFS namespaces (6/19/2015)
+* Implement new ZFS namespaces (Complete)
 
-* Replace ZFS zone code with namespace checks (kernel) (7/3/2015)
+* Replace ZFS zone code with namespace checks (kernel) (Complete)
 
-* Replace ZFS zone code with namespace checks (ZoL) (7/17/2015)
+* Replace ZFS zone code with namespace checks (ZoL) (Complete)
 
-* Move to new libzfs core API (7/31/2015)
+* Move to new libzfs core API (In Progress, 11/20/2015)
 
-* Enhance ZoL resiliency (I/O Timeouts) (8/14/2015)
+
 
 # Remainder of 2015
+* Implement mounting of ZFS datasets to namespaces (12/04/2015)
+
+* Modify namespace implementation to eliminate Go patching (12/18/2015)
+
+# Project 2016 ZFS Roadmap
+* Enhance ZoL resiliency (starting with I/O Timeouts) (8/14/2015)
 
 * ZoL - Additional resiliency items
 
