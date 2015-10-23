@@ -38,6 +38,11 @@ ranges (including UID 0)
   * ZoL upstream approach/execution
   * Linux kernel upstream approach/execution
     
+* Automated integration testing for:
+  * ZFS changes
+  * ZoL changes
+  * Linux kernel changes
+
 * Enhance ZoL resiliency (starting with I/O Timeouts)
 
 * ZoL - Additional resiliency items
