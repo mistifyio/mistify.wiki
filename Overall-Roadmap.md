@@ -3,39 +3,32 @@ This page outlines the project-wide roadmap for Mistify and as with any roadmap 
 
 # 2015 (Q1 - Q3)
 
-* Add user namespace support into Docker (5/22/2015)
+* Add user namespace support into Docker (Complete)
 
-* Testing using zfs_allow as initial pathway for ZoL delegation (5/22/2015)
+* Testing using zfs_allow as initial pathway for ZoL delegation (Complete)
 
-* Determine initial network architecture (5/22/2015)
-
-* Integrate Docker and Image sub-agents with image service (5/22/2015)
+* Integrate Docker and Image sub-agents with image service (Complete)
  
-* Plan new ZFS namespaces (6/5/2015)
+* Plan new ZFS namespaces (Complete)
 
-* Begin fill In / Enhance API endpoints (6/5/2015)
+* Begin fill In / Enhance API endpoints (Complete)
 
-* Implement new ZFS namespaces (6/19/2015)
+* Implement new ZFS namespaces (Complete)
 
-* Containerize additional services (6/19/2015)
+* Replace ZFS zone code with namespace checks (kernel) (Complete)
 
-* Begin adding resiliency model for internal services (some will be simple and are already mapped out, some, like Postgres, will be more complicated) (6/19/2015)
+* Replace ZFS zone code with namespace checks (ZoL) (Complete)
 
-* Finalize initial network topography (7/3/2015)
-
-* Replace ZFS zone code with namespace checks (kernel) (7/3/2015)
-
-* Add users/project to the Data model (7/3/2015)
-
-* Replace ZFS zone code with namespace checks (ZoL) (7/17/2015)
-
-* Migrate data storage to Postgres (single instance inside container) (7/17/2015)
-
-* Move to new libzfs core API (7/31/2015)
-
-* Enhance ZoL resiliency (I/O Timeouts) (8/14/2015)
+* Move to new libzfs core API (In Progress, 11/20/15)
 
 # Remainder of 2015
+
+* Implement mounting of ZFS datasets to namespaces (12/04/2015)
+
+* Modify namespace implementation to eliminate Go patching (12/18/2015)
+
+
+2016 Projected Goals
 
 * ipv6 - Begin impact analysis of current platform and make changes as soon as possible to facilitate ipv6 throughout the Mistify platform. Our preferred approach here would be to remove ipv4 support at the kernel level to ensure adoption across the platform.
 
