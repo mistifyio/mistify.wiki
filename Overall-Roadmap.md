@@ -28,7 +28,13 @@ This page outlines the project-wide roadmap for Mistify and as with any roadmap 
 * Modify namespace implementation to eliminate Go patching (12/18/2015)
 
 
-2016 Projected Goals
+# 2016 Projected Goals
+
+* Enhance ZoL resiliency (staring with I/O Timeouts)
+
+* Begin adding resiliency model for internal services (some will be simple and are already mapped out, some, like Postgres, will be more complicated)
+
+* stream ZFS snapshots for backups. Possibly to a “centralized backup service” (that probably runs in containers itself) or to another hypervisor
 
 * ipv6 - Begin impact analysis of current platform and make changes as soon as possible to facilitate ipv6 throughout the Mistify platform. Our preferred approach here would be to remove ipv4 support at the kernel level to ensure adoption across the platform.
 
@@ -42,10 +48,7 @@ This page outlines the project-wide roadmap for Mistify and as with any roadmap 
 
 * NOVM investigation for sub-agent. “lightweight” KVM
 
-* stream ZFS snapshots for backups. Possibly to a “centralized backup service” (that probably runs in containers itself) or to another hypervisor
-
 * inter-cell management. If a single cell (cluster) is between 1K and 10k nodes, how to communicate and orchestrate across cells within a larger cluster. this dovetails in Mesos / Vapor.io / Apcera and similar orchestration systems
 
 * simplified logging integration for containers, so app developers can plug into existing logging automagically
-
 
