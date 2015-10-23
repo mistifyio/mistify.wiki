@@ -25,7 +25,19 @@ This page outlines the roadmap for implementing and stabilizing ZoL within Misti
 
 * Modify namespace implementation to eliminate Go patching (12/18/2015)
 
-# Project 2016 ZFS Roadmap
+* Address ZoL Container Integration Security Issues  
+  * Check privileges/capabilities for non-root users (currently have full access)
+  * Implement support for delegation of ZFS datasets to users/groups
+  * Implement user namespace support to allow containers with remapped UID/GID
+ranges (including UID 0)
+
+# Projected 2016 ZFS Roadmap
+* Upstreaming ZFS Container Integration
+  * Facilitate upstreaming - Generalize namespace implementation in lieu of patch sets
+  * ZFS upstream approach/execution
+  * ZoL upstream approach/execution
+  * Linux kernel upstream approach/execution
+    
 * Enhance ZoL resiliency (starting with I/O Timeouts)
 
 * ZoL - Additional resiliency items
