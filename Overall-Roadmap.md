@@ -22,19 +22,35 @@ This page outlines the project-wide roadmap for Mistify and as with any roadmap 
 * Move to new libzfs core API (In Progress, 11/20/15)
 
 # Remainder of 2015
-
 * Implement mounting of ZFS datasets to namespaces (12/04/2015)
 
 * Modify namespace implementation to eliminate Go patching (12/18/2015)
 
+* Address ZoL Container Integration Security Issues  
+  * Check privileges/capabilities for non-root users (currently have full access)
+  * Implement support for delegation of ZFS datasets to users/groups
+  * Implement user namespace support to allow containers with remapped UID/GID
+ranges (including UID 0)
+
 
 # 2016 Projected Goals
 
-* Enhance ZoL resiliency (staring with I/O Timeouts)
+* Upstreaming ZFS Container Integration
+  * Facilitate upstreaming - Generalize namespace implementation in lieu of patch sets
+  * ZFS upstream approach/execution
+  * ZoL upstream approach/execution
+  * Linux kernel upstream approach/execution
+    
+* Automated integration testing for:
+  * ZFS changes
+  * ZoL changes
+  * Linux kernel changes
 
-* Begin adding resiliency model for internal services (some will be simple and are already mapped out, some, like Postgres, will be more complicated)
+* Enhance ZoL resiliency (starting with I/O Timeouts)
 
-* stream ZFS snapshots for backups. Possibly to a “centralized backup service” (that probably runs in containers itself) or to another hypervisor
+* ZoL - Additional resiliency items
+
+* Stream ZFS snapshots for backups. Possibly to a “centralized backup service” (that probably runs in containers itself) or to another hypervisor
 
 * Determine initial network architecture
 
