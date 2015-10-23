@@ -26,7 +26,7 @@ This page outlines the roadmap for implementing and stabilizing ZoL within Misti
 * Modify namespace implementation to eliminate Go patching (12/18/2015)
 
 # Project 2016 ZFS Roadmap
-* Enhance ZoL resiliency (starting with I/O Timeouts) (8/14/2015)
+* Enhance ZoL resiliency (starting with I/O Timeouts)
 
 * ZoL - Additional resiliency items
 
