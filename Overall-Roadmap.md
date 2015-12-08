@@ -34,7 +34,7 @@ ranges (including UID 0)
 
 * Establish easily bootable/build-able DEV instance of Mistify
 
-* Automated publishing (ISO/Vagrant Images/ Toolchain / Go Services) 
+* Automated publishing (ISO/Vagrant Images/ Toolchain / Dev Image / Go Services) 
 
 * Separate out Go services to improve testing and build time
 
