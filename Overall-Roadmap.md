@@ -32,7 +32,7 @@ This page outlines the project-wide roadmap for Mistify and as with any roadmap 
   * Implement user namespace support to allow containers with remapped UID/GID
 ranges (including UID 0)
 
-* Establish easily bootable/buidable DEV instance of Mistify
+* Establish easily bootable/build-able DEV instance of Mistify
 
 * Automated publishing (ISO/Vagrant Images/ Toolchain / Go Services) 
 
