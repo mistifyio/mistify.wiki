@@ -15,7 +15,7 @@ MistifyOS is a Linux-based Operating Environment which combines many of today's 
 [ZoL Roadmap](https://github.com/mistifyio/docs/wiki/ZFS-Roadmap)
 
 ## Project Organizational Info
-[Overview of Project Processes](https://github.com/mistifyio/mistify/GeneralProcess)
+[Overview of Project Processes and Structure](https://github.com/mistifyio/mistify/GeneralProcess)
 
 ## Release Information
 - [20141121](20141121-Release)
