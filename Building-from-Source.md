@@ -31,6 +31,8 @@ The following Ubuntu 14.04 packages are required to operate the MistifyOS Buildr
 * `subversion`
 * `bison`
 
+```apt install openssh-server git make gcc unzip bc mercurial gawk g++ texinfo pv autoconf gperf flex libtool ncurses-dev subversion bison```
+
 # Initiating a MistifyOS build
 
 1. Use `git` to clone the `mistify-os` repository: `git clone https://github.com/mistifyio/mistify-os.git`
